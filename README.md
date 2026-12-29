@@ -1,65 +1,64 @@
-<p align="center"><img src="artwork/三人行.png" width="88" alt="三人行"></p>
-<h1 align="center">三人行 · Android 旅行记账与 AA 分摊</h1>
+<h1 align="center">三人行——一款支持多人分摊的 Android 离线旅行记账应用</h1>
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
-<p align="center">SanRenXing · Offline Travel Expense Tracker &amp; Bill Splitter · Android 8.0+ · GPL-3.0-only</p>
 
-<p align="center"><img src="assets/covers/mountain.jpg" width="32%" alt="山川封面"> <img src="assets/covers/city.jpg" width="32%" alt="城市封面"> <img src="assets/covers/coast.jpg" width="32%" alt="海岸封面"></p>
+三人行采用单人垫付模型。每笔支出可以指定不同的参与人，按比例或固定金额分摊，再逐人确认收款。Android 端用 Java 管理 WebView 和 SQLite，界面和计费逻辑使用原生 JavaScript。修改这两部分只需要浏览器和本地脚本，无需启动模拟器。
 
-三人行是一款离线旅行记账应用，适合朋友结伴出游、家庭旅行和自驾游。你可以逐笔选择参与 AA 的人，按比例或金额分摊费用，随时查看个人支出、垫付总额和待收款。同行者无需注册或安装应用。
+<p align="center">
+  <img src="docs/screenshots/trip.png" width="32%" alt="旅程汇总与支出筛选">
+  <img src="docs/screenshots/split.png" width="32%" alt="三人分摊 960 元住宿费">
+  <img src="docs/screenshots/due.png" width="32%" alt="按出行人汇总待收款">
+</p>
 
-## 一笔住宿费怎么算
+## 运行示例账本
 
-四个人出行，只有你、小满和阿哲住了一晚民宿。你先付了 960 元。记账时勾选这三人，默认每人 320 元。小满转账后，在她名下左滑这笔住宿费，点「已收款」。
-
-| 进度 | 个人支出 | 总支出 | 待收款 |
-| --- | ---: | ---: | ---: |
-| 你支付房费后 | ¥320 | ¥960 | ¥640 |
-| 小满还款后 | ¥320 | ¥960 | ¥320 |
-
-收款只改变待收余额。账本默认由你垫付整笔费用，暂不支持多个付款人或同一份额分批收款。
-
-## 使用方法
-
-- **新建旅程**　自己默认加入，给同行人填写昵称。可选 11 张插画封面，也可以使用自己的照片。
-- **记一笔**　选择消费类型和表情，分别设置现金或信贷、已支付或未支付。只勾选实际参与的人，可均分，也可输入比例或指定金额。金额按人民币分计算。
-- **查看明细**　组合筛选支付方式、支付状态和归属。选中某人时，底部总计只统计该人的份额。顶部「+」后的金额表示未支付部分。
-- **确认支付和收款**　在支出明细中左滑未支付条目，点「已支付」。在待收款中左滑已垫付的条目，点「已收款」。可在「已收款」里撤销。
-
-## 本地预览
-
-在项目根目录运行以下命令，仅需要 Bash 和 Python 3。
+在 macOS 或 Linux 上准备 Git、Bash 和 Python 3，执行以下命令。
 
 ```bash
+git clone https://github.com/Haibara818ai/SanRenXing-An-Offline-Travel-Expense-Splitter-for-Android.git sanrenxing
+cd sanrenxing
 bash preview/build.sh
 ```
 
-用浏览器打开生成的 `build/preview.html`。预览使用示例账本，刷新后重置。手机应用的界面语言为简体中文。
+用浏览器打开 `build/preview.html`。上图来自同一份[示例数据](preview/start.js)。编辑「洱海边民宿」可以看到 960 元由三人均分。在待收款中确认小满的 320 元后，已支付部分的待收款从 640 元降至 320 元，个人支出不变。刷新页面即可重置。
 
-## 构建 Android 应用
+## 构建 Android 调试版
 
-在 macOS 或 Linux 上准备 JDK 17、Node.js 18+、Python 3、Bash、zip，以及 Android SDK Platform 35 和 Build Tools 35.0.0。将 `JAVA_HOME` 和 `ANDROID_HOME` 分别设为 JDK 和 Android SDK 目录。无需安装 npm 依赖。
+目标设备为 Android 8.0 及以上。安装 JDK 17、Node.js 18+、zip、Android SDK Platform 35 和 Build Tools 35.0.0。将 `JAVA_HOME` 和 `ANDROID_HOME` 分别指向 JDK 和 SDK 根目录。构建脚本直接调用 SDK 工具，无需 Gradle 或 npm 依赖。
 
 ```bash
-git clone https://github.com/Haibara818ai/SanRenXing-Android-Travel-Expense-Splitter.git
-cd SanRenXing-Android-Travel-Expense-Splitter
 bash build.sh --debug
+# 已安装 adb 并连接测试设备时
+adb install -r build/SanRenXing-debug.apk
 ```
 
-脚本先运行测试，再生成 `build/SanRenXing-debug.apk`。调试版使用独立包名 `cn.sanrenxing.trip.debug` 和本地生成的测试密钥，可与正式版并存。保留 `build/debug.p12` 才能使用同一签名更新自己的调试版。请勿将测试密钥用于正式发布。
+[构建脚本](build.sh)先运行测试，再打包网页资源、编译 Java、生成 DEX、对齐并签名。调试包 `cn.sanrenxing.trip.debug` 与正式包的数据相互独立。保留自动生成的 `build/debug.p12`，后续才能用同一签名覆盖安装调试版。
 
-## 数据与升级
+## 从一次保存看代码结构
 
-应用不申请联网权限。手机账本、分摊记录和自选封面保存在应用私有 SQLite 数据库中，没有云端备份。**卸载或清除应用数据会删除账本。** 更新正式版时，请直接覆盖安装同包名、同签名且内部版本号更高的 APK。
+1. [ui.js](assets/ui.js) 的 `mountTrips(root, trips, persist)` 接收账本和保存回调。表单编辑草稿，只有 `persist` 返回成功后，`commit` 才替换当前账本。布局与滑动样式在 [ui.css](assets/ui.css)。
+2. [ledger.js](assets/ledger.js) 的 `allocate` 计算份额，`reconcile` 检查编辑是否影响已收款记录。若某人的已收金额将改变，须先撤销对应收款。
+3. [start.js](assets/start.js) 把整个旅程数组序列化后交给 `TravelStore.write`。[MainActivity.java](src/cn/sanrenxing/trip/MainActivity.java) 在一个 SQLite 事务内替换分块快照，读取时按 `seq` 拼接。桌面预览替换了这一层，无法验证 Android 持久化。
+4. 首次读取旧版 `trips` 和 `bills` 表时，`Ledger.legacy` 转换旧记录并写入快照。修改存储字段时要同时验证旧账迁移和再次启动。
 
-## 项目结构与贡献
+## 分摊规则与测试
 
-| 路径 | 用途 |
-| --- | --- |
-| [assets/ledger.js](assets/ledger.js) | 金额分配、舍入、筛选与收款计算 |
-| [assets/ui.js](assets/ui.js) · [assets/ui.css](assets/ui.css) | 手机与桌面预览共用的界面和手势 |
-| [MainActivity.java](src/cn/sanrenxing/trip/MainActivity.java) | Android WebView、SQLite 事务和系统图片选择器 |
-| [tests](tests/) | 记账、手势、旧账升级和发布检查 |
+金额 `value` 使用整数分。成员键 `"0"` 代表记账人，`weights` 只包含参与者，`edits` 记录手动设置的比例或金额。均分 100 分时，最大余数法按成员顺序分配尾差，得到 34、33、33 分。
 
-欢迎提交 Issue 或 Pull Request。修改分摊或存储逻辑时，请补充回归测试。报告问题时请使用示例数据，避免公开个人账单。
+`estimated` 表示未支付，和支付方式 `method` 分开存储。未支付金额进入卡片「+」后的数字。`returned` 保存已收款成员的键，只影响待收余额。按成员筛选时，列表总计累加该成员的份额。
 
-本项目采用 [GNU GPL 第 3 版](LICENSE)（GPL-3.0-only）。
+在仓库根目录可单独运行以下测试，无需 Android SDK。
+
+```bash
+node tests/ledger.js    # 分摊、舍入、筛选和收款
+node tests/touch.js     # 左滑、取消和纵向滚动
+node tests/upgrade.js   # 旧账迁移、重启和读取失败
+python3 tests/storage.py  # SQLite 查询、事务回滚和快照顺序
+```
+
+提交 PR 时附上对应的回归测试。改动手势时，请在 Android WebView 中复测左滑和纵向滚动，并注明设备与 WebView 版本。请用示例账本复现问题，避免上传真实账单或签名文件。
+
+## 发布与数据兼容
+
+正式版使用 `cn.sanrenxing.trip`。维护者运行 `bash build.sh --release` 时需要原签名材料，脚本会执行 [APK 发布检查](tests/release.py)。覆盖升级应保持包名和签名一致并递增 `versionCode`。账本仅存于应用私有目录，卸载或清除数据会删除账本。
+
+许可证为 [GNU GPL v3.0](LICENSE)（GPL-3.0-only）。

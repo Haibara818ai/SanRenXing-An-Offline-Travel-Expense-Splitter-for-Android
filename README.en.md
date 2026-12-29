@@ -1,65 +1,64 @@
-<p align="center"><img src="artwork/三人行.png" width="88" alt="SanRenXing"></p>
-<h1 align="center">SanRenXing · Android Travel Expense Tracker &amp; Bill Splitter</h1>
+<h1 align="center">SanRenXing — An Offline Travel Expense Tracker and Bill Splitter for Android</h1>
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
-<p align="center">三人行 · Offline group trip accounting · Android 8.0+ · GPL-3.0-only</p>
 
-<p align="center"><img src="assets/covers/mountain.jpg" width="32%" alt="Mountain cover"> <img src="assets/covers/city.jpg" width="32%" alt="City cover"> <img src="assets/covers/coast.jpg" width="32%" alt="Coast cover"></p>
+SanRenXing assumes one traveler pays up front. Each expense can have its own participants, percentages and fixed amounts. Repayments are tracked per person and expense. Java hosts the WebView and manages SQLite. The UI and accounting logic use plain JavaScript, so you can work on both in a desktop browser.
 
-SanRenXing is an offline expense tracker for group trips, family vacations and road trips. Split shared costs with just the people involved, track repayments and see what the trip cost you. Only one person needs the Android app. No account or internet connection is required.
+<p align="center">
+  <img src="docs/screenshots/trip.png" width="32%" alt="Trip totals and expense filters">
+  <img src="docs/screenshots/split.png" width="32%" alt="A ¥960 hotel bill split three ways">
+  <img src="docs/screenshots/due.png" width="32%" alt="Outstanding balances by traveler">
+</p>
 
-## How a shared stay works
+## Run the sample ledger
 
-Four people travel together, but only you, Xiaoman and Azhe stay at a guesthouse. You pay ¥960. Select those three people to split the bill equally at ¥320 each. When Xiaoman pays you back, swipe left on the stay under her name and tap **已收款** (Received).
-
-| Progress | Your share | Total paid up front | Still owed to you |
-| --- | ---: | ---: | ---: |
-| You pay the guesthouse | ¥320 | ¥960 | ¥640 |
-| Xiaoman pays you back | ¥320 | ¥960 | ¥320 |
-
-Reimbursement only changes the outstanding balance. The app assumes you pay each bill in full. It currently supports one payer and one repayment per person per bill.
-
-## Using the app
-
-- **Create a trip.** You are included automatically. Add companions by nickname and choose one of 11 illustrated covers or a photo.
-- **Add an expense.** Choose a category and emoji. Set cash or credit separately from paid or unpaid. Select the participants and split equally, by percentage, or by fixed amount. Amounts are stored in integer fen, with 100 fen per Chinese yuan.
-- **Review expenses.** Combine filters for payment method, payment status and participant. Selecting a person limits the total below the list to their share. The smaller amount after the plus sign on each summary shows the unpaid portion.
-- **Record a payment.** Swipe left on an unpaid expense and tap **已支付** (Paid). Under **待收款** (Outstanding), swipe left on a paid item to record a reimbursement. You can undo it under **已收款** (Received).
-
-## Desktop preview
-
-Run this command from the repository root with Bash and Python 3.
+On macOS or Linux, start with Git, Bash and Python 3.
 
 ```bash
+git clone https://github.com/Haibara818ai/SanRenXing-An-Offline-Travel-Expense-Splitter-for-Android.git sanrenxing
+cd sanrenxing
 bash preview/build.sh
 ```
 
-Open `build/preview.html` in a browser. The sample ledger resets on reload. The app interface is in Simplified Chinese.
+Open `build/preview.html` in a browser. The screenshots use the [sample ledger](preview/start.js). The interface is in Simplified Chinese. Open the hotel entry (洱海边民宿) to inspect a three-way split of ¥960. Under 待收款, swipe left on that entry for 小满 and confirm receipt of ¥320. The outstanding balance for paid expenses drops from ¥640 to ¥320. Personal spending stays the same. Reload to reset the demo.
 
-## Build for Android
+## Build the Android debug APK
 
-On macOS or Linux, install JDK 17, Node.js 18+, Python 3, Bash, zip, Android SDK Platform 35 and Build Tools 35.0.0. Set `JAVA_HOME` to the JDK directory and `ANDROID_HOME` to the Android SDK directory. No npm dependencies are required.
+The app runs on Android 8.0 and later. Install JDK 17, Node.js 18+, zip, Android SDK Platform 35 and Build Tools 35.0.0. Set `JAVA_HOME` and `ANDROID_HOME` to the JDK and Android SDK roots. The build invokes SDK tools directly and requires no Gradle or npm packages.
 
 ```bash
-git clone https://github.com/Haibara818ai/SanRenXing-Android-Travel-Expense-Splitter.git
-cd SanRenXing-Android-Travel-Expense-Splitter
 bash build.sh --debug
+# Optional, with adb and a connected test device
+adb install -r build/SanRenXing-debug.apk
 ```
 
-The script runs the tests and builds `build/SanRenXing-debug.apk`. The development build uses its own package ID, `cn.sanrenxing.trip.debug`, and a locally generated test key. It can coexist with the official app. Keep `build/debug.p12` to update your own development build with the same signature. Never use the test key for production releases.
+The [build script](build.sh) runs the tests, bundles web assets, compiles Java, generates DEX, aligns the APK and signs it. The debug package `cn.sanrenxing.trip.debug` has its own data directory. Keep the generated `build/debug.p12` to install future debug builds over the same app.
 
-## Data and updates
+## Follow a write through the code
 
-The Android app requests no internet permission. It stores trips, shares and custom covers in a private SQLite database on the device. There is no cloud backup. **Uninstalling the app or clearing its data deletes the ledger.** To upgrade, install an APK with the same package ID and signature and a higher version code over the existing app.
+1. In [ui.js](assets/ui.js), `mountTrips(root, trips, persist)` takes a ledger and a persistence callback. Forms edit a draft. The `commit` function replaces the active ledger only after the callback succeeds. [ui.css](assets/ui.css) handles layout and swipe styles.
+2. In [ledger.js](assets/ledger.js), `allocate` computes shares and `reconcile` checks edits against recorded repayments. Changing a settled share requires undoing that repayment first.
+3. [start.js](assets/start.js) serializes the full trip array and calls `TravelStore.write`. [MainActivity.java](src/cn/sanrenxing/trip/MainActivity.java) replaces the snapshot chunks in one SQLite transaction and reads them back in `seq` order. The desktop preview substitutes its own callback, so it cannot exercise Android persistence.
+4. When loading legacy `trips` and `bills` tables, the startup code converts records with `Ledger.legacy` and saves a snapshot. Test both migration and the next launch when changing stored fields.
 
-## Project layout and contributions
+## Accounting rules and tests
 
-| Path | Purpose |
-| --- | --- |
-| [assets/ledger.js](assets/ledger.js) | Allocation, rounding, filters and reimbursements |
-| [assets/ui.js](assets/ui.js) · [assets/ui.css](assets/ui.css) | Interface and gestures shared by Android and the preview |
-| [MainActivity.java](src/cn/sanrenxing/trip/MainActivity.java) | Android WebView, SQLite transactions and the system photo picker |
-| [tests](tests/) | Ledger, gesture, upgrade and release checks |
+Store `value` as an integer in fen (100 fen = ¥1). Member key `"0"` identifies the payer. Only participants appear in `weights`. Manual percentage and amount adjustments live in `edits`. An equal split of 100 fen yields 34, 33 and 33 fen. The largest-remainder method breaks ties in member order.
 
-Issues and pull requests are welcome. Please add regression tests for changes to allocation or storage. Use sample data in bug reports to keep personal expenses private.
+The unpaid flag `estimated` is independent of the payment method `method`. Unpaid totals appear after the plus sign on the trip card. The `returned` array holds the member keys for settled shares and affects only the outstanding balance. Filtering by member sums that person's shares.
 
-Licensed under the [GNU General Public License version 3](LICENSE) (GPL-3.0-only).
+Run these tests from the repository root without the Android SDK.
+
+```bash
+node tests/ledger.js      # Allocation, rounding, filters and repayments
+node tests/touch.js       # Swipes, cancellation and scrolling
+node tests/upgrade.js     # Migration, restart and failed reads
+python3 tests/storage.py  # SQLite queries, rollback and snapshot ordering
+```
+
+Include regression tests in pull requests. For gesture changes, check left swipes and vertical scrolling in Android WebView and report the device and WebView version. Use sample data in bug reports and keep personal ledgers and signing files private.
+
+## Releases and compatibility
+
+The release package is `cn.sanrenxing.trip`. Maintainers need the original signing material for `bash build.sh --release`, which runs the [APK checks](tests/release.py). Keep the package ID and signing key stable and increment `versionCode` for upgrades. The ledger lives in private app storage. Uninstalling the app or clearing its data deletes the ledger.
+
+Licensed under [GNU GPL v3.0](LICENSE) (GPL-3.0-only).
