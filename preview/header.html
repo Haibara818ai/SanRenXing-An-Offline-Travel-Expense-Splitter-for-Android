@@ -1,0 +1,12 @@
+<div id="trip-frame" class="viz-dotted-background">
+<div class="phone">
+<div class="status"><b>9:41</b><span></span><svg width="65" height="15" viewBox="0 0 65 15" fill="currentColor"><path d="M0 13V10H3V13ZM5 13V8H8V13ZM10 13V5H13V13ZM15 13V2H18V13ZM22 6Q30 -1 38 6L30 14Z"/><rect x="42" y="2" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="44" y="4" width="16" height="7" rx="1"/><path d="M64 6V9" stroke="currentColor"/></svg></div>
+<div id="travel-ios" class="demo" lang="zh-CN"></div>
+<div class="gesture"></div></div></div>
+<style>
+#trip-frame{display:grid;grid-template-columns:100%;justify-items:center;padding:12px 0}
+#trip-frame .phone{display:flex;flex-direction:column;box-sizing:border-box;width:min(100%,393px);height:758px;overflow:hidden;border:6px solid #202126;border-radius:44px;background:light-dark(#f2f2f7,#09090a);color:light-dark(#101012,#fff);box-shadow:0 8px 20px #0002}
+#trip-frame .status{display:flex;align-items:center;justify-content:space-between;padding:11px 22px 4px 28px;font:14px -apple-system,sans-serif;position:relative}
+#trip-frame .status span{width:84px;height:23px;border-radius:18px;background:#080808;position:absolute;left:50%;transform:translateX(-50%)}
+#trip-frame .demo{flex:1;min-height:0}
+#trip-frame .gesture{height:4px;background:currentColor;width:115px;border-radius:6px;margin:1px auto 7px}

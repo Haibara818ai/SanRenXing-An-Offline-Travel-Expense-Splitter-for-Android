@@ -1,0 +1,303 @@
+#travel-ios{--bg:light-dark(#f2f2f7,#09090a);--surface:light-dark(#fff,#1c1c1e);--label:light-dark(#131316,#f9f9fc);--sub:light-dark(#70707b,#adadb6);--rule:light-dark(#e4e4ea,#38383e);--tint:light-dark(#0069e5,#65afff);--seg:light-dark(#e4e4eb,#29292d);--picked:light-dark(#fff,#53535a);--danger:light-dark(#d02e27,#ff6961);--soft:light-dark(#e8f2ff,#193758);--warm:light-dark(#9c540a,#ffb45d);background:#f2f2f7;background:var(--bg);color:var(--label);font:16px/1.38 -apple-system,BlinkMacSystemFont,"PingFang SC",Roboto,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden;overflow-wrap:anywhere;isolation:isolate;-webkit-tap-highlight-color:transparent}
+#travel-ios.device{color-scheme:light;height:100vh;height:100dvh}
+#travel-ios *{box-sizing:border-box}
+#travel-ios :is(button,input,select){font:inherit;color:inherit;min-width:0;background:none;border:none;padding:0;margin:0;letter-spacing:inherit}
+#travel-ios button{cursor:pointer;text-align:left;min-height:44px;line-height:1.32}
+#travel-ios button:active{opacity:.62}
+#travel-ios button:focus-visible{outline:2px solid var(--tint);outline-offset:-2px}
+#travel-ios input{min-height:44px;width:100%;border-radius:8px}
+#travel-ios input::placeholder{color:var(--sub);opacity:.85}
+#travel-ios .nav,#travel-ios .row,#travel-ios .heading,#travel-ios .line,#travel-ios .footer,#travel-ios .segment,#travel-ios .names{display:flex;align-items:center;gap:10px}
+#travel-ios .nav{justify-content:space-between;padding:2px 17px;flex-shrink:0}
+#travel-ios .nav button,#travel-ios .link{color:var(--tint);font-size:16px}
+#travel-ios .nav button:first-child{display:flex;align-items:center;gap:4px}
+#travel-ios .back-link svg{flex:none}
+#travel-ios .back-link span{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#travel-ios .nav strong{font-size:17px}
+#travel-ios .nav button:last-child{font-weight:600}
+#travel-ios .scroller{padding:0 18px 20px;overflow-y:auto;overscroll-behavior:contain;flex:1;scrollbar-width:none}
+#travel-ios .scroller::-webkit-scrollbar{display:none}
+#travel-ios .heading{justify-content:space-between;margin:2px 1px 15px;flex-wrap:wrap}
+#travel-ios h1,#travel-ios h2,#travel-ios p{margin:0;color:inherit}
+#travel-ios h1{font-size:30px;line-height:1.2;font-weight:740;letter-spacing:-.9px}
+#travel-ios h2{font-size:19px;line-height:1.3;font-weight:650}
+#travel-ios .names{gap:0;color:var(--sub);font-size:13px}
+#travel-ios .avatar{display:inline-grid;place-items:center;width:31px;height:31px;flex-shrink:0;border-radius:50%;background:#dbe8ff;color:#2258b9;font-size:13px;font-weight:600}
+#travel-ios .a1{background:#ffe0d2;color:#9c401d}
+#travel-ios .a2{background:#d8f2e7;color:#106844}
+#travel-ios .a3{background:#eae1ff;color:#7041ad}
+#travel-ios .names .avatar{border:2px solid var(--bg)}
+#travel-ios .names .avatar+.avatar{margin-left:calc(-1 * var(--overlap))}
+#travel-ios .names .more{background:#dedee3;color:#62626b}
+#travel-ios .names span:last-child{margin-left:6px}
+#travel-ios .hero{position:relative;isolation:isolate;border-radius:23px;background:linear-gradient(122deg,#1354dc,#2577f3 68%,#3987fa);color:white;box-shadow:0 7px 14px #1653c518;overflow:hidden}
+#travel-ios .hero svg{position:absolute;right:0;top:0;height:100%;width:100%;z-index:-1}
+#travel-ios .hero button{display:block;width:100%;color:white}
+#travel-ios .hero .big{padding:17px 20px 15px}
+#travel-ios .hero small{font-size:14px;color:#f1f7ff}
+#travel-ios .num{font-variant-numeric:tabular-nums;letter-spacing:-.45px;font-weight:600}
+#travel-ios .big .num{display:block;font-size:37px;line-height:1.24;font-weight:680;margin-top:4px;letter-spacing:-1px}
+#travel-ios .pair{display:grid;grid-template-columns:1fr 1fr;padding:13px 0 15px;border-top:1px solid #ffffff40;background:#0345c522}
+#travel-ios .pair button{padding:0 12px 0 19px}
+#travel-ios .pair button+button{border-left:1px solid #ffffff50}
+#travel-ios .pair .num{display:block;font-size:19px;margin-top:3px}
+#travel-ios small,#travel-ios .muted{font-size:13px;color:var(--sub);font-weight:400}
+#travel-ios .group{border-radius:17px;background:var(--surface);overflow:hidden;margin-bottom:12px}
+#travel-ios .row{padding:12px 14px;width:100%;min-height:52px;position:relative}
+#travel-ios .row+.row:before{content:"";height:1px;background:var(--rule);position:absolute;top:0;left:15px;right:0;transform:scaleY(.65)}
+#travel-ios .flex{flex:1;min-width:0}
+#travel-ios .right{text-align:right}
+#travel-ios .row small{display:block;margin-top:3px;line-height:1.4}
+#travel-ios .emoji{display:grid;place-items:center;font-size:22px;width:42px;height:42px;border-radius:13px;background:var(--bg);flex:none}
+#travel-ios .arrow{color:var(--sub);font-size:21px;font-weight:400}
+#travel-ios .line{justify-content:space-between}
+#travel-ios .segment{background:var(--seg);padding:3px;border-radius:11px;gap:2px;margin:2px 0 14px}
+#travel-ios .segment button{text-align:center;flex:1;font-size:14px;min-height:32px;padding:4px 1px;border-radius:8px}
+#travel-ios .segment .on{background:var(--picked);box-shadow:0 1px 4px #0002;font-weight:600}
+#travel-ios .footer{flex-shrink:0;padding:10px 18px 12px}
+#travel-ios .primary{background:#0675f5;color:white;min-height:50px;width:100%;text-align:center;font-size:17px;font-weight:600;border-radius:16px;box-shadow:0 3px 8px #007aff22}
+#travel-ios .subhead{margin:13px 1px 6px;min-height:44px}
+#travel-ios .amount{font-size:31px;font-weight:650}
+#travel-ios .categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:9px}
+#travel-ios .categories button{display:grid;justify-items:center;text-align:center;padding:5px 1px;font-size:13px;border-radius:12px;gap:2px}
+#travel-ios .categories b{font-size:23px;font-weight:400}
+#travel-ios .categories .on{background:var(--soft);color:var(--tint);box-shadow:inset 0 0 0 1.5px var(--tint)}
+#travel-ios .check{width:23px;height:23px;border:1.6px solid var(--sub);display:grid;place-items:center;border-radius:50%;flex-shrink:0;color:transparent}
+#travel-ios .check.on{background:#087bf9;border-color:#087bf9;color:white;font-size:15px}
+#travel-ios .ratio{max-width:56px;text-align:center;background:var(--bg)}
+#travel-ios .danger{color:var(--danger)!important}
+#travel-ios .warn{color:var(--warm)}
+#travel-ios .center{text-align:center;justify-content:center}
+#travel-ios .error:not(:empty){padding:9px 15px;color:var(--danger);background:var(--surface);font-size:14px}
+#travel-ios .notice{position:absolute;inset:0;background:#0006;display:grid;place-items:center;z-index:2}
+#travel-ios .alert{width:min(84%,290px);background:var(--surface);border-radius:17px;text-align:center;padding-top:19px;overflow:hidden}
+#travel-ios .alert p{margin:7px 16px 18px;font-size:14px}
+#travel-ios .alert button{width:50%;text-align:center;color:var(--tint);border-top:1px solid var(--rule)}
+#travel-ios .alert button+button{border-left:1px solid var(--rule)}
+#travel-ios .tag{font-size:13px;color:var(--tint);background:var(--soft);padding:5px 9px;border-radius:12px}
+#travel-ios .nowrap{white-space:nowrap}
+#travel-ios .wrap{flex-wrap:wrap}
+#travel-ios .member{padding-block:4px}
+#travel-ios .member button{display:flex;align-items:center;gap:9px}
+#travel-ios .member input{min-width:0}
+#travel-ios .currency{font-size:22px;font-weight:600}
+#travel-ios .total{font-size:26px;margin:8px 0 16px}
+@media(max-width:355px){#travel-ios .scroller{padding-inline:12px}#travel-ios .row{padding-inline:10px;gap:7px}#travel-ios h1{font-size:26px}#travel-ios .pair button{padding-left:13px}}
+
+#travel-ios .palette{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px}
+#travel-ios .palette button{font-size:23px;min-height:44px;align-items:center}
+#travel-ios .palette button:hover{background:var(--soft)}
+@supports not (color:light-dark(white,black)){
+  #travel-ios{--bg:#f2f2f7;--surface:#fff;--label:#131316;--sub:#70707b;--rule:#e4e4ea;--tint:#0069e5;--seg:#e4e4eb;--picked:#fff;--danger:#d02e27;--soft:#e8f2ff;--warm:#9c540a}
+}
+#travel-ios .hero,#travel-ios .swatch{background-color:#1d4c6b;background-image:var(--photo,none);background-position:center;background-size:cover}
+#travel-ios .hero{box-shadow:0 4px 11px #0b1b3421;min-height:176px;display:flex;flex-direction:column;justify-content:space-between}
+#travel-ios .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05182c9c 0%,#0619314d 50%,transparent 92%),linear-gradient(0deg,#09182c87,transparent 54%)}
+#travel-ios .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#travel-ios .pair{background:#0a17221c}
+#travel-ios .hero small{color:white}
+#travel-ios .postcard{width:100%;align-items:start;margin:0 0 15px;padding:18px 20px;text-align:left}
+#travel-ios .postcard .trip-name{display:block;font-weight:650;font-size:21px;letter-spacing:-.4px;max-width:100%}
+#travel-ios .postcard .personal{display:grid;text-align:left;gap:1px;max-width:100%}
+#travel-ios .postcard .num{font-size:31px;line-height:1.24;font-weight:680;letter-spacing:-.85px}
+#travel-ios .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 9px;margin:3px 0 18px}
+#travel-ios .tile{font-size:13px;text-align:center;color:var(--sub);display:grid;gap:5px}
+#travel-ios .swatch{display:grid;position:relative;isolation:isolate;border-radius:12px;aspect-ratio:1.76;place-items:center;overflow:hidden}
+#travel-ios .tile[aria-pressed=true]{color:var(--tint);font-weight:600}
+#travel-ios .tile[aria-pressed=true] .swatch{outline:2px solid var(--tint);outline-offset:2px}
+#travel-ios .tile[aria-pressed=true] .swatch:after{content:"✓";position:absolute;right:4px;bottom:4px;background:#007aff;color:#fff;border:1px solid #fff;border-radius:50%;line-height:18px;width:18px;font-size:13px}
+#travel-ios .swatch.local{background:var(--surface);color:var(--tint);font-size:26px}
+#travel-ios .scroller:has(>.heading:first-child + .postcard){padding-top:0}
+#travel-ios .nav:has(>span:empty:first-child):has(>span:empty:last-child){height:12px;padding:0}
+#travel-ios .file{display:none}
+
+/* Confirmed and planned amounts */
+#travel-ios .metric{display:flex;gap:2px 10px;align-items:baseline;flex-wrap:wrap;max-width:100%}
+#travel-ios .metric .num{min-width:0;max-width:100%}
+#travel-ios .forecast{font-size:13px;font-weight:500;color:#fff}
+#travel-ios .pair .metric{display:grid;gap:2px}
+#travel-ios .pair .num{font-size:21px}
+#travel-ios .pair{padding:10px 0 13px;background:#061e3f47;grid-template-columns:repeat(2,minmax(0,1fr))}
+#travel-ios .hero .big{padding:15px 18px 12px}
+#travel-ios .pair button{padding-inline:17px 6px}
+#travel-ios .big .num{font-size:33px}
+#travel-ios .hero:before{background:linear-gradient(90deg,#05182ca8,#06193154 58%,transparent 95%),linear-gradient(0deg,#09182c86,transparent 64%)}
+#travel-ios .subhead{margin:8px 1px 3px}
+#travel-ios .filters{display:grid;grid-template-columns:1.05fr 1.05fr .9fr;gap:7px}
+#travel-ios .filter{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:43px;min-width:0;padding:0 11px;border-radius:13px;background:var(--surface);font-size:14px;font-weight:500}
+#travel-ios .filter span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#travel-ios .filter svg{flex-shrink:0;color:var(--sub)}
+#travel-ios .filter.active{background:var(--soft);color:var(--tint)}
+#travel-ios .filter.active svg{color:inherit}
+#travel-ios .filter-sum{padding:6px 14px 0;font-size:16px;font-weight:600;white-space:nowrap}
+#travel-ios .filter-sum .num{font-size:20px}
+#travel-ios .expense{gap:10px;padding:11px 13px}
+#travel-ios .emoji{background:#fff;border-radius:9px;font-size:23px;width:36px;height:36px}
+#travel-ios .bill-name{border-left:1px solid var(--rule);padding-left:12px;min-width:0}
+#travel-ios .bill-name b{font-size:16px;font-weight:550}
+#travel-ios .expense .right{max-width:46%}
+#travel-ios .settlement{display:flex;gap:7px;align-items:center;font-size:14px}
+#travel-ios .expense .link{font-size:14px}
+#travel-ios .categories{gap:2px;padding:6px}
+#travel-ios .categories button{font-size:12px;gap:0;padding:4px 0}
+#travel-ios .categories b{font-size:21px}
+#travel-ios .split-panel{display:grid;grid-template-columns:31% 1fr;align-items:center;padding:12px 10px;gap:10px}
+#travel-ios .ring{aspect-ratio:1;position:relative;border-radius:50%;width:100%;max-width:156px;justify-self:center}
+#travel-ios .ring span{position:absolute;inset:10%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface);text-align:center}
+#travel-ios .ring b{max-width:95%;letter-spacing:-.5px}
+#travel-ios .ring small{font-size:11px}
+#travel-ios .split-list{min-width:0}
+#travel-ios .split-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.84fr) minmax(0,1.15fr);align-items:center;gap:5px;min-height:45px}
+#travel-ios .legend{font-size:11px;text-align:center;color:var(--sub);min-height:21px}
+#travel-ios .legend span:first-child{text-align:left}
+#travel-ios .pick{display:flex;align-items:center;gap:5px;font-size:13px;min-width:0}
+#travel-ios .pick span:last-child{min-width:0;overflow-wrap:anywhere}
+#travel-ios .pick .check{width:20px;height:20px;font-size:13px}
+#travel-ios .pick .on{background:var(--member);border-color:var(--member)}
+#travel-ios .split-row input{background:var(--bg);font-size:13px;text-align:center;min-height:35px;font-variant-numeric:tabular-nums}
+#travel-ios .split-row input:disabled{opacity:.55}
+#travel-ios input:focus{outline:none;box-shadow:none;caret-color:var(--tint)}
+@media(max-width:365px){
+#travel-ios .split-panel{padding-inline:7px;gap:6px;grid-template-columns:29% 1fr}
+#travel-ios .split-row{gap:3px}
+#travel-ios .split-row input{font-size:12px}
+#travel-ios .filter{padding-inline:7px;font-size:13px}
+#travel-ios .big .num{font-size:28px}
+#travel-ios .pair .num{font-size:18px}
+#travel-ios .pair button{padding-inline:12px 4px}
+#travel-ios .forecast{font-size:12px}
+}
+
+#travel-ios .sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 12px 12px}
+#travel-ios .slider{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;padding:3px;min-height:38px;border-radius:12px;background:var(--seg);align-items:center;text-align:center;font-size:14px;color:var(--sub);user-select:none}
+#travel-ios .slider:before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:9px;background:var(--picked);box-shadow:0 1px 4px #0002;transition:transform .17s ease-out;z-index:-1}
+#travel-ios .slider[data-side="1"]:before{transform:translateX(100%)}
+#travel-ios .slider[data-side="-1"]:before{display:none}
+#travel-ios .slider[data-side="0"] span:first-child,#travel-ios .slider[data-side="1"] span:nth-child(2){color:var(--label);font-weight:600}
+#travel-ios .slider input{position:absolute;inset:0;width:100%;min-height:0;height:100%;opacity:0;cursor:pointer;touch-action:pan-y}
+#travel-ios .slider input::-webkit-slider-thumb{width:50%;height:100%;-webkit-appearance:none}
+#travel-ios .slider input::-webkit-slider-runnable-track{height:100%}
+#travel-ios .slider input{-webkit-appearance:none;appearance:none}
+#travel-ios .slider:has(input:focus-visible){outline:2px solid var(--tint)}
+#travel-ios .item-head{display:flex;align-items:center;gap:11px;margin:0 12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+#travel-ios .item-head input{font-size:17px;flex:1;padding:0 4px}
+#travel-ios .icon-pick{background:var(--bg);border-radius:13px;display:flex;align-items:center;justify-content:center;gap:4px;width:61px;font-size:25px;color:var(--sub)}
+#travel-ios .icon-pick[aria-expanded="true"]{background:var(--soft);color:var(--tint)}
+#travel-ios .icon-pick[aria-expanded="true"] svg{transform:rotate(180deg)}
+#travel-ios .icon-head{padding:0 13px}
+#travel-ios .categories.palette{padding-top:0;gap:1px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#travel-ios .categories.palette button{font-size:23px;min-height:44px}
+@media(prefers-reduced-motion:reduce){#travel-ios .slider:before{transition:none}}
+
+
+/* Form sections, secondary field labels and date groups */
+#travel-ios h2{font-size:17px;font-weight:600}
+#travel-ios .caption{margin:20px 4px 8px;font-size:16px}
+#travel-ios .caption:first-child{margin-top:9px}
+#travel-ios .field-title,#travel-ios .day{font-size:13px;font-weight:500;color:var(--sub)}
+#travel-ios .day{margin:17px 4px 7px;font-variant-numeric:tabular-nums}
+#travel-ios .field-title{margin:0 2px 7px}
+#travel-ios .category-title{margin:10px 14px 0}
+#travel-ios .missing-method{color:var(--danger);margin-left:6px}
+#travel-ios .item-head input{font-size:16px}
+#travel-ios input::placeholder{color:color-mix(in srgb,var(--sub) 78%,var(--surface));font-weight:400;opacity:1}
+#travel-ios .item-head input::placeholder{font-size:clamp(13px,4vw,15px)}
+#travel-ios .calculation{grid-column:1/-1;padding:10px 0 0;border-top:1px solid var(--rule);font-size:13px;color:var(--sub);text-align:center}
+#travel-ios .calculation:empty{display:none}
+#travel-ios .subhead .link{font-size:14px}
+#travel-ios .filter{border-radius:22px;min-height:44px;padding-inline:12px}
+#travel-ios .filter[aria-expanded=true]{color:var(--tint);background:var(--soft)}
+#travel-ios .filter svg,#travel-ios .icon-pick svg{transition:transform .2s}
+#travel-ios .filter[aria-expanded=true] svg{transform:rotate(180deg)}
+#travel-ios .veil{position:absolute;inset:0;z-index:5;background:#04061a0a}
+#travel-ios .popup{position:absolute;width:min(220px,80%);background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(26px) saturate(165%);border-radius:19px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 8px 34px #0002,0 2px 6px #0001,inset 0 0 0 .5px #8882}
+#travel-ios .option{width:100%;display:flex;align-items:center;padding:11px 16px 11px 40px;min-height:47px;position:relative}
+#travel-ios .option+.option{border-top:.5px solid var(--rule)}
+#travel-ios .option:nth-child(2){border-top:5px solid color-mix(in srgb,var(--rule) 65%,transparent)}
+#travel-ios .option[aria-checked=true]{font-weight:600;color:var(--tint)}
+#travel-ios .option[aria-checked=true]:before{content:"";position:absolute;left:19px;width:6px;height:12px;transform:rotate(45deg) translateY(-2px);border:solid currentColor;border-width:0 2px 2px 0}
+#travel-ios .option:active{background:var(--seg);opacity:1}
+#travel-ios .closing{pointer-events:none;opacity:0;transition:opacity .13s}
+#travel-ios .closing .popup{transform:scale(.9);transition:transform .13s}
+@media(hover:hover){#travel-ios .option:hover{background:var(--soft)}}
+@keyframes tripAppear{from{opacity:0;transform:var(--enter)}}
+@media(prefers-reduced-motion:no-preference){
+  #travel-ios .push{--enter:translateX(36px)}
+  #travel-ios .pop{--enter:translateX(-22px)}
+  #travel-ios .rise{--enter:translateY(38px)}
+  #travel-ios .reveal{--enter:scale(.985)}
+  #travel-ios .popup,#travel-ios .alert{--enter:scale(.82)}
+  #travel-ios :is(.push,.pop,.rise,.reveal,.alert,.veil:not(.closing) .popup){animation:tripAppear .24s cubic-bezier(.2,.85,.28,1)}
+}
+@media(prefers-reduced-motion:reduce){#travel-ios *{transition:none!important}}
+
+
+/* Shared rhythm for page sections, controls and field labels. */
+#travel-ios{--section:20px;--block:12px;--field:8px;-webkit-text-size-adjust:100%;text-size-adjust:100%;container-type:inline-size}
+#travel-ios .scroller{min-height:0;scroll-padding-block:var(--section)}
+#travel-ios .nav,#travel-ios .footer,#travel-ios .error{flex:none}
+#travel-ios .heading{gap:var(--field);margin:4px 0 16px;align-items:center}
+#travel-ios .heading h1{min-width:0;font-size:clamp(24px,7.6cqw,30px);line-height:1.32}
+#travel-ios .names{--overlap:7px;margin-left:auto;flex-shrink:0}
+#travel-ios .caption,#travel-ios .day{margin:var(--section) 4px var(--field)}
+#travel-ios .group{margin-bottom:var(--block)}
+#travel-ios .group+.group{margin-top:var(--block)}
+#travel-ios .subhead{margin:var(--block) 2px 4px}
+#travel-ios .subhead+.filters{margin-bottom:var(--block)}
+#travel-ios .postcard{gap:var(--section)}
+#travel-ios .postcard>span,#travel-ios .hero button{flex-shrink:0}
+#travel-ios .metric,#travel-ios .pair .metric{min-width:0;grid-template-columns:minmax(0,1fr);line-height:1.32}
+#travel-ios .pair .num,#travel-ios .forecast,#travel-ios .expense .num{min-width:0;overflow-wrap:anywhere}
+#travel-ios .expense .num{max-width:44%;text-align:right}
+#travel-ios .row.member{gap:var(--block);padding-block:6px}
+#travel-ios .row.member small,#travel-ios .row.member button,#travel-ios .expense .link{flex-shrink:0}
+#travel-ios .choices{gap:16px 10px;padding:4px}
+#travel-ios .tile{grid-template-columns:minmax(0,1fr);gap:6px}
+#travel-ios .swatch{width:100%}
+#travel-ios .categories{padding:var(--field);gap:4px}
+#travel-ios .categories button{align-content:center;line-height:1.4;min-height:52px}
+#travel-ios .categories.palette button{min-height:44px}
+#travel-ios .slider{min-height:44px}
+#travel-ios .sliders{gap:var(--block);align-items:end}
+#travel-ios .split-panel{grid-template-columns:30% minmax(0,1fr);gap:var(--field)}
+#travel-ios .split-list{display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+#travel-ios .pick{padding-block:4px}
+#travel-ios .legend{margin-bottom:2px}
+#travel-ios .ring span{overflow:hidden}
+#travel-ios .filters{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.86fr)}
+#travel-ios .filter{gap:4px;padding-inline:10px}
+@container (max-width:365px){
+  #travel-ios .scroller{padding-inline:12px}
+  #travel-ios .filter{padding-inline:7px;font-size:13px}
+  #travel-ios .sliders{gap:8px;padding-inline:8px}
+  #travel-ios .split-panel{grid-template-columns:26% minmax(0,1fr);gap:6px}
+  #travel-ios .heading .names{--overlap:6px}
+  #travel-ios .heading .avatar{width:28px;height:28px;font-size:12px}
+  #travel-ios .pair button{padding-inline:10px 6px}
+  #travel-ios .pair .num{font-size:17px}
+  #travel-ios .big .num{font-size:28px}
+  #travel-ios .item-head{gap:6px;margin-inline:8px}
+  #travel-ios .item-head input::placeholder{font-size:13px}
+}
+@container (max-width:330px){
+  #travel-ios .split-panel{grid-template-columns:minmax(0,1fr)}
+  #travel-ios .ring{width:110px}
+  #travel-ios .categories.palette{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+/* The action lives beyond the clipped edge until a deliberate swipe. */
+#travel-ios .swipe{--travel:88px;--shift:0px;position:relative;overflow:hidden;overflow:clip;touch-action:pan-y;user-select:none;border-top:1px solid var(--rule)}
+#travel-ios .swipe.revealed{--shift:calc(-1 * var(--travel))}
+#travel-ios .swipe> *{transform:translateX(var(--shift));transition:transform .22s cubic-bezier(.22,.75,.24,1)}
+#travel-ios .swipe.tracking> *{transition:none}
+#travel-ios .swipe .swipe-action{position:absolute;top:0;left:100%;height:100%;width:var(--travel);background:#087a53;color:white;text-align:center;font-size:15px;font-weight:600}
+#travel-ios .swipe .expense,#travel-ios .swipe .settlement{touch-action:pan-y;user-select:none}
+#travel-ios .swipe .settlement:active{opacity:1}
+#travel-ios .swipe .expense{cursor:grab}
+#travel-ios .swipe.tracking .expense{cursor:grabbing}
+
+
+#travel-ios .swipe.payment .swipe-action{background:var(--tint);color:var(--surface)}
+#travel-ios .swipe:first-child{border-top:0}
+#travel-ios .swipe+.row{border-top:1px solid var(--rule)}
+#travel-ios .slider span{white-space:nowrap;font-size:clamp(12px,3.6cqw,14px)}
+#travel-ios .row strong.right{max-width:48%}
