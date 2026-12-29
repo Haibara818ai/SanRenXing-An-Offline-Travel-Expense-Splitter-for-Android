@@ -95,7 +95,7 @@ const Ledger = (() => {
     const mine=parts[0]||0
     const future=planned(b)
     let due=0
-    for(const k in parts)if(k!=='0'&&!b.returned.includes(k))due+=parts[k]
+    for(const k in parts)if(k!=='0')due+=parts[k]-collected(b,k,parts[k])
     return {parts,personal:future?0:mine,paid:future?0:b.value,due:future?0:due,
       forecast:future?b.value:0,forecastPersonal:future?mine:0,forecastDue:future?due:0}
   }
@@ -122,12 +122,77 @@ const Ledger = (() => {
     })
     return {rows,paid,forecast,sum:paid+forecast}
   }
+  // Keep legacy fully settled shares readable without migrating the whole ledger.
+  function collected(b,k,share){
+    return b.returned.includes(k)?share:(b.partial?.[k]||0)
+  }
+  function statement(t,k){
+    const rows=[]
+    let paid=0,received=0,unpaid=0
+    t.bills.forEach((b,i)=>{
+      const share=amounts(b).parts[k]
+      if(!share)return
+      const got=collected(b,k,share),pending=planned(b)
+      if(pending)unpaid+=share
+      else{paid+=share;received+=got}
+      rows.push({i,b,share,got,pending,left:pending?0:share-got})
+    })
+    return {rows,paid,received,unpaid,due:paid-received}
+  }
+  function receive(t,k,selected,value){
+    const rows=statement(t,k).rows.filter(r=>r.left&&selected.includes(r.i))
+    if(!k||k==='0'||!Number.isSafeInteger(value)||value<=0||value>rows.reduce((s,r)=>s+r.left,0))
+      throw Error('请输入大于零且不超过所选余额的金额')
+    // Settle older expenses first. The caller persists the entire change atomically.
+    for(const r of rows.reverse()){
+      const n=Math.min(r.left,value)
+      if(n===r.left){
+        r.b.returned.push(k)
+        if(r.b.partial)delete r.b.partial[k]
+      }else{
+        r.b.partial={...r.b.partial,[k]:r.got+n}
+      }
+      value-=n
+      if(!value)break
+    }
+  }
+  function unpack(json){
+    const data=JSON.parse(json)
+    const check=ok=>{if(!ok)throw Error('备份格式或账单数据不正确')}
+    const str=(v,n)=>typeof v==='string'&&v.length<=n
+    const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)
+    check(data?.app==='SanRenXing'&&data.version===1&&Array.isArray(data.trips)&&data.trips.length)
+    for(const t of data.trips){
+      check(obj(t)&&str(t.name,200)&&t.name.trim()&&Array.isArray(t.names)&&t.names[0]==='我'&&Array.isArray(t.bills))
+      check(t.names.every(n=>n===null||str(n,100)&&n.trim()))
+      check(t.cover==null||typeof t.cover==='string'&&/^(?:[a-z]+|data:image\/jpeg;base64,[A-Za-z0-9+/]+=*)$/.test(t.cover))
+      const member=k=>typeof k==='string'&&/^(0|[1-9]\d*)$/.test(k)&&!!t.names[k]
+      let sum=0
+      for(const b of t.bills){
+        check(obj(b)&&Number.isInteger(b.cat)&&categories[b.cat]&&str(b.icon,128)&&str(b.note,2000)&&
+          (b.project==null||str(b.project,500))&&str(b.day,12)&&/^\d{4,6}-\d\d-\d\d$/.test(b.day))
+        check([0,1,-1].includes(method(b))&&typeof planned(b)==='boolean'&&(planned(b)||method(b)!==-1))
+        check(Number.isSafeInteger(b.value)&&b.value>0&&b.value<=99999999999&&Number.isSafeInteger(sum+=b.value))
+        check(obj(b.weights)&&Object.entries(b.weights).every(([id,w])=>member(id)&&Number.isInteger(w)&&w>0&&w<=9999))
+        check(b.edits===undefined||Array.isArray(b.edits)&&b.edits.every(e=>member(e.id)&&['percent','amount'].includes(e.unit)))
+        const parts=allocate(b.value,b.weights,b.edits)
+        check(Array.isArray(b.returned)&&b.returned.every(k=>member(k)&&k!=='0'&&parts[k]>0)&&new Set(b.returned).size===b.returned.length)
+        check(b.partial===undefined||obj(b.partial)&&Object.entries(b.partial).every(([k,n])=>
+          member(k)&&k!=='0'&&!b.returned.includes(k)&&Number.isSafeInteger(n)&&n>0&&n<parts[k]))
+        check(!planned(b)||(!b.returned.length&&!Object.keys(b.partial||{}).length))
+      }
+    }
+    return data.trips
+  }
   function reconcile(old,next){
     next.returned=[]
     allocate(next.value,next.weights,next.edits)
-    if(!old||!old.returned.length)return next
+    if(!old)return next
+    const locked=old.returned.concat(Object.keys(old.partial||{}))
+    if(!locked.length)return next
     const before=amounts(old).parts,after=amounts(next).parts
-    if(planned(next)||old.returned.some(k=>before[k]!==after[k]))throw Error('请先在「待收款」的「已收款」中撤销对应记录')
+    if(planned(next)||locked.some(k=>before[k]!==after[k]))throw Error('请先在「待收款」的「已收款」中撤销对应记录')
+    if(old.partial)next.partial={...old.partial}
     next.returned=old.returned.slice()
     return next
   }
@@ -140,5 +205,5 @@ const Ledger = (() => {
     })
     return {name:t.name,names,bills}
   }
-  return {categories,icons,methods,method,planned,filtered,revise,allocate,percentages,cents,money,shares,amounts,total,reconcile,legacy}
+  return {collected,statement,receive,unpack,categories,icons,methods,method,planned,filtered,revise,allocate,percentages,cents,money,shares,amounts,total,reconcile,legacy}
 })()

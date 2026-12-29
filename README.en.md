@@ -3,11 +3,29 @@
 
 SanRenXing assumes one traveler pays up front. Each expense can have its own participants, percentages and fixed amounts. Repayments are tracked per person and expense. Java hosts the WebView and manages SQLite. The UI and accounting logic use plain JavaScript, so you can work on both in a desktop browser.
 
+**[Download Android v1.1.0](https://github.com/Haibara818ai/SanRenXing-An-Offline-Travel-Expense-Splitter-for-Android/releases/tag/v1.1.0)** · Android 8.0+ · GPL-3.0-only
+
+Install over the existing official app to keep your ledger. Do not uninstall first. Beta and debug packages use separate storage.
+
 <p align="center">
-  <img src="docs/screenshots/trip.png" width="32%" alt="Trip totals and expense filters">
-  <img src="docs/screenshots/split.png" width="32%" alt="A ¥960 hotel bill split three ways">
-  <img src="docs/screenshots/due.png" width="32%" alt="Outstanding balances by traveler">
+  <img src="docs/screenshots/home.png" width="32%" alt="My trips">
+  <img src="docs/screenshots/trip.png" width="32%" alt="Expense filters">
+  <img src="docs/screenshots/split.png" width="32%" alt="Split by amount or percentage">
 </p>
+
+<p align="center">
+  <img src="docs/screenshots/due.png" width="32%" alt="Receivables by traveler">
+  <img src="docs/screenshots/statement.png" width="32%" alt="Personal statement">
+  <img src="docs/screenshots/settings.png" width="32%" alt="Preferences and backups">
+</p>
+
+The desktop preview uses sample trips. Android adds system sharing, haptic feedback, device authentication and recent-app privacy.
+
+## Changes in 1.1.0
+
+- Select multiple expenses for a traveler and enter the amount received. Older expenses settle first. Share a statement showing only that person’s items.
+- Reuse travel companions, customize expense categories, choose a default payment method and adjust colors or dark mode.
+- Restore deleted trips and expenses for 30 days. JSON backups include active trips and covers. They are unencrypted and exclude preferences and deleted items. Import appends copies.
 
 ## Run the sample ledger
 
@@ -37,19 +55,21 @@ The [build script](build.sh) runs the tests, bundles web assets, compiles Java, 
 
 1. In [ui.js](assets/ui.js), `mountTrips(root, trips, persist)` takes a ledger and a persistence callback. Forms edit a draft. The `commit` function replaces the active ledger only after the callback succeeds. [ui.css](assets/ui.css) handles layout and swipe styles.
 2. In [ledger.js](assets/ledger.js), `allocate` computes shares and `reconcile` checks edits against recorded repayments. Changing a settled share requires undoing that repayment first.
-3. [start.js](assets/start.js) serializes the full trip array and calls `TravelStore.write`. [MainActivity.java](src/cn/sanrenxing/trip/MainActivity.java) replaces the snapshot chunks in one SQLite transaction and reads them back in `seq` order. The desktop preview substitutes its own callback, so it cannot exercise Android persistence.
+3. [start.js](assets/start.js) serializes the trip array (or a format 2 snapshot with trips and preferences) and calls `TravelStore.write`. [MainActivity.java](src/cn/sanrenxing/trip/MainActivity.java) replaces the snapshot chunks in one SQLite transaction and reads them back in `seq` order. The desktop preview substitutes its own callback, so it cannot exercise Android persistence.
 4. When loading legacy `trips` and `bills` tables, the startup code converts records with `Ledger.legacy` and saves a snapshot. Test both migration and the next launch when changing stored fields.
 
 ## Accounting rules and tests
 
 Store `value` as an integer in fen (100 fen = ¥1). Member key `"0"` identifies the payer. Only participants appear in `weights`. Manual percentage and amount adjustments live in `edits`. An equal split of 100 fen yields 34, 33 and 33 fen. The largest-remainder method breaks ties in member order.
 
-The unpaid flag `estimated` is independent of the payment method `method`. Unpaid totals appear after the plus sign on the trip card. The `returned` array holds the member keys for settled shares and affects only the outstanding balance. Filtering by member sums that person's shares.
+The unpaid flag `estimated` is independent of the payment method `method`. Unpaid totals appear after the plus sign on the trip card. The `partial` map stores partially collected amounts in fen. The `returned` array holds the member keys for settled shares and affects only the outstanding balance. Filtering by member sums that person's shares.
 
 Run these tests from the repository root without the Android SDK.
 
 ```bash
 node tests/ledger.js      # Allocation, rounding, filters and repayments
+node tests/beta.js        # Combined receipts, statements and backup imports
+node tests/settings.js    # Preferences, retention and recovery
 node tests/touch.js       # Swipes, cancellation and scrolling
 node tests/upgrade.js     # Migration, restart and failed reads
 python3 tests/storage.py  # SQLite queries, rollback and snapshot ordering

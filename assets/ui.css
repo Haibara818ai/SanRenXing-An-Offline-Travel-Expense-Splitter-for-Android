@@ -301,3 +301,61 @@
 #travel-ios .swipe+.row{border-top:1px solid var(--rule)}
 #travel-ios .slider span{white-space:nowrap;font-size:clamp(12px,3.6cqw,14px)}
 #travel-ios .row strong.right{max-width:48%}
+
+#travel-ios .account,#travel-ios .pickbill{text-align:left}
+#travel-ios .account small,#travel-ios .pickbill small{display:block;color:var(--sub);font-size:13px;font-weight:400;margin-top:3px}
+#travel-ios .account b small{color:var(--tint)}
+#travel-ios .account strong{max-width:48%;text-align:right}
+#travel-ios .tick{width:23px;height:23px;flex:none;display:grid;place-items:center;border:1.5px solid var(--sub);border-radius:50%}
+#travel-ios .tick.checked{color:white;background:#007aff;border-color:#007aff}
+#travel-ios .sheet{display:block;width:100%;height:auto;border-radius:17px}
+#travel-ios .receipt+.link{flex:none}
+#travel-ios .error.success{color:var(--tint)}
+
+#travel-ios > .heading{flex:none;flex-wrap:nowrap;margin:0;padding:12px 18px;gap:8px}
+#travel-ios .settings-button{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;color:var(--tint);border-radius:50%;flex:none}
+#travel-ios .settings-button:active{background:var(--picked)}
+@media(max-width:355px){#travel-ios > .heading{padding-inline:12px}}
+#travel-ios .nav:has(>strong:not(:empty)){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+#travel-ios .nav>button:last-child{text-align:right}
+
+/* Settings and explicit color schemes for older Android WebViews */
+#travel-ios[data-night=yes]{--bg:#0b0b0d;--surface:#1c1c1e;--label:#f9f9fc;--sub:#afafb6;--seg:#303034;--rule:#38383e;--picked:#515155;--danger:#ff7270;--warm:#ffc075}
+#travel-ios .primary,#travel-ios .tick.checked,#travel-ios .tile[aria-pressed=true] .swatch:after,#travel-ios .swipe.payment .swipe-action{background:var(--accent);color:white}
+#travel-ios .tick.checked{border-color:var(--accent)}
+#travel-ios .primary{box-shadow:none}
+#travel-ios .pref{text-align:left;padding:9px 14px;gap:11px;min-height:53px;font-size:16px}
+#travel-ios .pref+.pref:before{left:55px}
+#travel-ios .pref-icon{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center}
+#travel-ios .pref-value{color:var(--sub);font-size:15px;max-width:40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#travel-ios .pref .arrow{font-size:24px;line-height:1;color:var(--sub);opacity:.62}
+#travel-ios .pref-switch{box-sizing:border-box;width:49px;height:30px;padding:2px;background:var(--seg);border-radius:16px;transition:background .2s;flex:none}
+#travel-ios .pref-switch:after{content:'';display:block;background:white;width:26px;height:26px;border-radius:50%;box-shadow:0 1px 4px #0003;transition:transform .2s}
+#travel-ios .pref[aria-checked=true] .pref-switch{background:#34c759}
+#travel-ios .pref[aria-checked=true] .pref-switch:after{transform:translateX(19px)}
+#travel-ios .swatch-dot{width:23px;height:23px;border-radius:50%}
+#travel-ios .a4{background:#ffdfeb;color:#aa2453}
+#travel-ios .a5{background:#ffefbf;color:#935407}
+#travel-ios .tone{flex:1;text-align:center}
+#travel-ios .quick{display:flex;flex-wrap:wrap;gap:8px}
+#travel-ios .quick button{padding:8px 15px;border-radius:16px}
+#travel-ios .type-row{padding:3px 10px 3px 15px}
+#travel-ios .type-row .link{font-size:14px}
+#travel-ios .grip{width:44px;text-align:center;touch-action:none;user-select:none;color:var(--sub);cursor:grab}
+#travel-ios .sorting{background:var(--soft)}
+#travel-ios .drop{box-shadow:inset 0 -3px var(--tint)}
+#travel-ios .recycle small{display:block;margin-top:5px;color:var(--sub)}
+#travel-ios .recycle button{flex:none}
+#travel-ios .copy{padding:16px;font-size:15px;line-height:1.65}
+#travel-ios .brand{text-align:center;padding:26px 0 16px}
+#travel-ios .brand svg{width:88px;height:88px}
+#travel-ios .brand h1{font-size:24px;margin:12px 0 4px}
+#travel-ios .brand small{color:var(--sub);display:block;margin-top:8px}
+#travel-ios .nav strong{white-space:nowrap}
+#travel-ios .nav button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#travel-ios .nav button:first-child{justify-self:start}
+#travel-ios .nav button:last-child{justify-self:end}
+#travel-ios .nav:has(>strong:not(:empty))>button{max-width:100%}
+#travel-ios .pref-text{min-width:0}
+#travel-ios .group .palette{padding:12px}
+#travel-ios .categories button{overflow-wrap:anywhere;height:auto}
